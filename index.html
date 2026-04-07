@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stop Losing Jobs to Missed Calls | SalesAi for Home Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Inter:wght@400;500;600&family=Roboto:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --black  : #111827;
+      --navy   : #1F2937;
+      --card   : #FFFFFF;
+      --border : rgba(17,24,39,.10);
+      --orange : #FF6B35;
+      --green  : #3cd96c;
+      --white  : #FAFAF8;
+      --muted  : #6B7280;
+      --light  : #F3F4F6;
+
+      --f-head : 'Space Grotesk', sans-serif;
+      --f-body : 'Inter', sans-serif;
+    }
+
+    /* ── RESET ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--f-body);
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── LAYOUT ──────────────────────────────────────── */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 96px 0; }
+
+    /* ── TYPE ────────────────────────────────────────── */
+    .t-display {
+      font-family: var(--f-head);
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 800; line-height: .97; letter-spacing: -.03em;
+      color: var(--black);
+    }
+    .t-h2 {
+      font-family: var(--f-head);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800; line-height: 1.05; letter-spacing: -.025em;
+      color: var(--black);
+    }
+    .t-h3 {
+      font-family: var(--f-head);
+      font-size: 20px; font-weight: 700; letter-spacing: -.01em;
+      color: var(--black);
+    }
+    .t-body  { font-size: 17px; line-height: 1.7; color: var(--navy); }
+    .t-small { font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .t-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--green);
+    }
+    .accent { color: var(--green); }
+    .accent-green { color: var(--green); }
+
+    /* ── BUTTONS ─────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--f-body); font-weight: 600; font-size: 15px;
+      padding: 14px 28px; border-radius: 8px;
+      border: none; cursor: pointer; white-space: nowrap;
+      transition: all .18s; text-decoration: none;
+    }
+    .btn-green {
+      background: var(--green); color: #0C0C0C; font-weight: 700;
+    }
+    .btn-green:hover { background: #4fe87a; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--black);
+      border: 1.5px solid rgba(17,24,39,.2);
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+    .btn-lg { padding: 18px 36px; font-size: 16px; border-radius: 10px; }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 99;
+      background: rgba(250,250,248,.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Roboto', sans-serif;
+      font-size: 20px; font-weight: 900; letter-spacing: -.01em;
+      color: var(--black);
+    }
+    .logo span { color: var(--green); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero {
+      padding: 80px 0 0;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 100% 50%, rgba(60,217,108,.07) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(60,217,108,.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding-bottom: 80px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(60,217,108,.1);
+      border: 1px solid rgba(60,217,108,.25);
+      border-radius: 100px;
+      padding: 6px 16px 6px 10px;
+      margin-bottom: 28px;
+    }
+    .hero-tag-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse-green 2s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .6; transform: scale(1.3); }
+    }
+    .hero-tag span { font-size: 13px; font-weight: 700; color: var(--green); }
+    #hero h1 { margin-bottom: 24px; }
+    #hero .sub {
+      font-size: 18px; line-height: 1.65; color: var(--muted);
+      margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Hero right — visual */
+    .hero-visual { position: relative; }
+
+    /* ── BEFORE / AFTER CARD ─────────────────────────── */
+    .ba-card {
+      display: flex;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 16px 48px rgba(0,0,0,.08);
+      background: #fff;
+    }
+    .ba-col {
+      flex: 1;
+      padding: 28px 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .ba-before { background: #fafafa; align-items: center; text-align: center; }
+    .ba-before .ba-row { justify-content: center; }
+    .ba-before .ba-rows { width: 100%; }
+    .ba-after  { background: #fff; }
+    .ba-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; padding: 5px 10px;
+      border-radius: 6px; display: inline-block; width: fit-content;
+    }
+    .ba-label-bad  { background: rgba(239,68,68,.1);  color: #dc2626; }
+    .ba-label-good { background: rgba(60,217,108,.12); color: #1a7a3a; }
+    .ba-rows { display: flex; flex-direction: column; gap: 10px; }
+    .ba-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0,0,0,.03);
+    }
+    .ba-after .ba-row { background: rgba(60,217,108,.05); }
+    .ba-row-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+    .ba-row-icon.bad  { background: rgba(239,68,68,.12); color: #dc2626; }
+    .ba-row-icon.good { background: rgba(60,217,108,.2); color: #1a7a3a; }
+    .ba-row-text { flex: 1; }
+    .ba-row-title { font-size: 13px; font-weight: 600; color: var(--black); }
+    .ba-row-sub   { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .ba-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 5px;
+      white-space: nowrap;
+    }
+    .bad-tag  { background: rgba(239,68,68,.1); color: #dc2626; }
+    .good-tag { background: rgba(60,217,108,.15); color: #1a7a3a; }
+    .ba-total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: auto;
+    }
+    .ba-total span  { font-size: 12px; font-weight: 600; }
+    .ba-total strong { font-family: var(--f-head); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+    .bad-total  { background: rgba(239,68,68,.08); color: #dc2626; }
+    .good-total { background: rgba(60,217,108,.12); color: #1a7a3a; }
+    .ba-divider {
+      width: 1.5px; background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; flex-shrink: 0;
+    }
+    .ba-vs {
+      background: var(--black); color: #fff;
+      font-size: 10px; font-weight: 800;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: .05em; position: absolute;
+    }
+
+    /* ── TRADE STRIP ─────────────────────────────────── */
+    #trades {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+    .trades-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; flex-wrap: nowrap;
+    }
+    .trade-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 20px;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .trade-pill:last-child { border-right: none; }
+    .trade-pill svg { color: var(--green); flex-shrink: 0; }
+
+    /* ── PROBLEM ─────────────────────────────────────── */
+    #problem { background: var(--black); padding: 96px 0; }
+    #problem .t-label { color: var(--green); }
+    #problem .t-h2 { color: #fff; }
+    #problem .t-body { color: rgba(255,255,255,.65); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 56px;
+    }
+    .problem-stats { display: flex; flex-direction: column; gap: 24px; }
+    .pstat {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 24px 28px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      transition: border-color .2s;
+    }
+    .pstat:hover { border-color: rgba(60,217,108,.4); }
+    .pstat-num {
+      font-family: var(--f-head); font-size: 36px; font-weight: 800;
+      color: var(--green); letter-spacing: -.03em; line-height: 1;
+      min-width: 80px;
+    }
+    .pstat-text { font-size: 15px; color: rgba(255,255,255,.65); line-height: 1.6; padding-top: 4px; }
+    .pstat-text strong { color: #fff; display: block; margin-bottom: 4px; font-size: 16px; }
+    .problem-copy { }
+    .problem-copy p { color: rgba(255,255,255,.65); font-size: 17px; line-height: 1.75; margin-bottom: 20px; }
+    .problem-copy p strong { color: #fff; }
+
+    /* ── HOW IT WORKS ────────────────────────────────── */
+    #how { background: var(--light); }
+    .how-header { text-align: center; max-width: 560px; margin: 0 auto 64px; }
+    .how-header .t-label { display: block; margin-bottom: 16px; }
+    .how-header .t-h2 { margin-bottom: 16px; }
+    .how-header p { color: var(--muted); font-size: 17px; line-height: 1.7; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 44px; left: calc(16.66% + 20px); right: calc(16.66% + 20px);
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--green), var(--green));
+      z-index: 0;
+    }
+    .step {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      border: 1px solid var(--border);
+      position: relative; z-index: 1;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .step:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,.08);
+      transform: translateY(-4px);
+    }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-head); font-size: 20px; font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .step-num.s1 { background: rgba(60,217,108,.12); color: var(--green); }
+    .step-num.s2 { background: rgba(17,24,39,.08); color: var(--black); }
+    .step-num.s3 { background: rgba(60,217,108,.12); color: #1a7a3a; }
+    .step h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--black); }
+    .step p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── USE CASES ───────────────────────────────────── */
+    #use-cases { background: var(--white); }
+    .uc-header { text-align: center; max-width: 560px; margin: 0 auto 56px; }
+    .uc-header .t-label { display: block; margin-bottom: 16px; }
+    .uc-header .t-h2 { margin-bottom: 16px; }
+    .uc-header p { color: var(--muted); font-size: 17px; line-height: 1.7; }
+    .uc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .uc-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      transition: all .2s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .uc-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s;
+    }
+    .uc-card:hover::before { transform: scaleX(1); }
+    .uc-card:hover {
+      border-color: rgba(60,217,108,.3);
+      box-shadow: 0 8px 32px rgba(60,217,108,.08);
+      transform: translateY(-3px);
+    }
+    .uc-icon {
+      font-size: 32px; margin-bottom: 16px; display: block;
+    }
+    .uc-trade {
+      font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 8px; display: block;
+    }
+    .uc-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--black); }
+    .uc-card p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .uc-result {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(60,217,108,.07);
+      border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: #1a7a3a;
+    }
+
+    /* ── RESULTS ─────────────────────────────────────── */
+    #results {
+      background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+      padding: 96px 0;
+    }
+    #results .t-label { color: var(--green); }
+    #results .t-h2 { color: #fff; text-align: center; }
+    .results-sub { text-align: center; color: rgba(255,255,255,.55); font-size: 17px; margin-bottom: 56px; }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .result-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: border-color .2s;
+    }
+    .result-card:hover { border-color: rgba(60,217,108,.4); }
+    .result-num {
+      font-family: var(--f-head); font-size: 52px; font-weight: 800;
+      color: var(--green); letter-spacing: -.04em; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .result-num span { font-size: 28px; }
+    .result-label { font-size: 15px; color: rgba(255,255,255,.65); line-height: 1.55; }
+    .result-label strong { display: block; color: #fff; font-size: 16px; margin-bottom: 4px; }
+
+    /* ── TESTIMONIALS ────────────────────────────────── */
+    #social-proof { background: var(--light); }
+    .sp-header { text-align: center; max-width: 520px; margin: 0 auto 48px; }
+    .sp-header .t-label { display: block; margin-bottom: 16px; }
+    .sp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .tcard {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      transition: box-shadow .2s;
+    }
+    .tcard:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+    .tcard-quote {
+      font-size: 15px; color: var(--navy); line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .tcard-quote::before { content: '"'; font-size: 40px; color: var(--green); line-height: 0; vertical-align: -14px; margin-right: 2px; font-family: var(--f-head); }
+    .tcard-author { display: flex; align-items: center; gap: 12px; }
+    .tcard-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+      font-family: var(--f-head);
+    }
+    .tcard-name { font-size: 14px; font-weight: 700; color: var(--black); }
+    .tcard-biz  { font-size: 12px; color: var(--muted); }
+
+    /* ── CTA ─────────────────────────────────────────── */
+    #cta { background: var(--white); }
+    .cta-box {
+      max-width: 780px; margin: 0 auto;
+      background: var(--black);
+      border-radius: 28px;
+      padding: 64px 72px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(60,217,108,.2) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 50% 100%, rgba(60,217,108,.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-box .t-h2 { color: #fff; margin-bottom: 16px; position: relative; z-index: 1; }
+    .cta-box p { color: rgba(255,255,255,.6); font-size: 17px; margin-bottom: 40px; position: relative; z-index: 1; }
+    .cta-form { max-width: 440px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-field {
+      display: flex; gap: 12px; margin-bottom: 12px;
+    }
+    .cta-input {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border: 1.5px solid rgba(255,255,255,.15);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 15px; color: #fff;
+      font-family: var(--f-body);
+      outline: none;
+      transition: border-color .18s;
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,.35); }
+    .cta-input:focus { border-color: var(--green); }
+    .cta-submit {
+      width: 100%;
+      background: var(--green);
+      border: none; border-radius: 10px;
+      padding: 16px;
+      font-family: var(--f-body); font-size: 16px; font-weight: 700;
+      color: #0C0C0C; cursor: pointer;
+      transition: background .18s, transform .15s;
+    }
+    .cta-submit:hover { background: #4fe87a; transform: translateY(-1px); }
+    .cta-fine {
+      font-size: 12px; color: rgba(255,255,255,.35);
+      margin-top: 12px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 28px 0; text-align: center;
+    }
+    footer p { font-size: 13px; color: rgba(255,255,255,.3); }
+    footer a { color: rgba(255,255,255,.5); }
+    footer a:hover { color: rgba(255,255,255,.8); }
+
+    /* ── MOBILE ──────────────────────────────────────── */
+    @media (max-width: 600px) {
+      section { padding: 64px 0; }
+      .t-display { font-size: 38px; line-height: 1.05; }
+      .t-h2 { font-size: 28px; }
+
+      /* Nav */
+      .nav-inner .btn { font-size: 11px !important; padding: 6px 10px !important; }
+
+      /* Hero */
+      #hero { padding: 64px 0 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-bottom: 64px; }
+      .hero-visual { display: none; }
+      .hero-btns { flex-direction: column; gap: 10px; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+
+      /* Trades */
+      .trades-inner { flex-wrap: wrap; justify-content: center; gap: 4px; }
+      .trade-pill { border-right: none; border: 1px solid var(--border); border-radius: 100px; padding: 6px 14px; }
+
+      /* Problem */
+      .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      /* Steps */
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+
+      /* Use cases */
+      .uc-grid { grid-template-columns: 1fr; }
+
+      /* Results */
+      .results-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .result-num { font-size: 40px; }
+
+      /* Testimonials */
+      .sp-grid { grid-template-columns: 1fr; }
+
+      /* CTA */
+      .cta-box { padding: 40px 24px; border-radius: 20px; }
+      .cta-field { flex-direction: column; }
+    }
+
+    @media (max-width: 900px) and (min-width: 601px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .uc-grid { grid-template-columns: 1fr 1fr; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+      .sp-grid { grid-template-columns: 1fr 1fr; }
+      .problem-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV ──────────────────────────────────────────────── -->
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#"><img src="../Trusted/salesai-logo.png" alt="SalesAi" style="height:19px;width:auto;display:block;filter:brightness(0);"/></a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="#cta" class="btn btn-outline" style="font-size:14px;padding:10px 22px;">See How It Works</a>
+      <a href="#cta" class="btn btn-green" style="font-size:14px;padding:10px 22px;">Get a Free Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO ─────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+
+      <!-- Left: copy -->
+      <div class="hero-left">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          <span>Built for Home Service Businesses</span>
+        </div>
+
+        <h1 class="t-display">
+          Every Missed Call<br>Is a Job You<br><span class="accent">Didn't Book.</span>
+        </h1>
+
+        <p class="sub">
+          You're on the job. Your phone rings. Nobody answers. That lead just called your competitor. SalesAi picks up instantly, qualifies the job, and books it — while you keep working.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#cta" class="btn btn-green btn-lg">Get a Free Demo</a>
+          <a href="#how" class="btn btn-outline btn-lg">See How It Works</a>
+        </div>
+      </div>
+
+      <!-- Right: Before/After visual -->
+      <div class="hero-visual">
+        <div class="ba-card">
+
+          <!-- Before -->
+          <div class="ba-col ba-before">
+            <div class="ba-label ba-label-bad">Without SalesAi</div>
+            <div class="ba-rows">
+              <div class="ba-row">
+                <div class="ba-row-icon bad">✕</div>
+                <div class="ba-row-text">
+                  <div class="ba-row-title">Missed call</div>
+                  <div class="ba-row-sub">Homeowner hung up</div>
+                </div>
+                <div class="ba-tag bad-tag">Lost</div>
+              </div>
+              <div class="ba-row">
+                <div class="ba-row-icon bad">✕</div>
+                <div class="ba-row-text">
+                  <div class="ba-row-title">Missed call</div>
+                  <div class="ba-row-sub">No voicemail left</div>
+                </div>
+                <div class="ba-tag bad-tag">Lost</div>
+              </div>
+              <div class="ba-row">
+                <div class="ba-row-icon bad">✕</div>
+                <div class="ba-row-text">
+                  <div class="ba-row-title">Missed call</div>
+                  <div class="ba-row-sub">Called competitor</div>
+                </div>
+                <div class="ba-tag bad-tag">Lost</div>
+              </div>
+            </div>
+            <div class="ba-total bad-total">
+              <span>Revenue lost</span>
+              <strong>$1,440</strong>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="ba-divider">
+            <div class="ba-vs">vs</div>
+          </div>
+
+          <!-- After -->
+          <div class="ba-col ba-after">
+            <div class="ba-label ba-label-good">With SalesAi</div>
+            <div class="ba-rows">
+              <div class="ba-row">
+                <div class="ba-row-icon good">✓</div>
+                <div class="ba-row-text">
+                  <div class="ba-row-title">Call answered</div>
+                  <div class="ba-row-sub">In 12 seconds</div>
+                </div>
+                <div class="ba-tag good-tag">Booked</div>
+              </div>
+              <div class="ba-row">
+                <div class="ba-row-icon good">✓</div>
+                <div class="ba-row-text">
+                  <div class="ba-row-title">Call answered</div>
+                  <div class="ba-row-sub">Qualified &amp; scheduled</div>
+                </div>
+                <div class="ba-tag good-tag">Booked</div>
+              </div>
+              <div class="ba-row">
+                <div class="ba-row-icon good">✓</div>
+                <div class="ba-row-text">
+                  <div class="ba-row-title">Call answered</div>
+                  <div class="ba-row-sub">10:47pm, after hours</div>
+                </div>
+                <div class="ba-tag good-tag">Booked</div>
+              </div>
+            </div>
+            <div class="ba-total good-total">
+              <span>Revenue booked</span>
+              <strong>$1,440</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRADE STRIP ──────────────────────────────────────── -->
+<section id="trades">
+  <div class="wrap">
+    <div class="trades-inner">
+      <div class="trade-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M9 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Plumbers
+      </div>
+      <div class="trade-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M9 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Electricians
+      </div>
+      <div class="trade-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M9 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Roofers
+      </div>
+      <div class="trade-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M9 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        HVAC
+      </div>
+      <div class="trade-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M9 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Pool Techs
+      </div>
+      <div class="trade-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M9 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Landscaping
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM ──────────────────────────────────────────── -->
+<section id="problem">
+  <div class="wrap">
+    <span class="t-label" style="display:block;margin-bottom:16px;">The Real Problem</span>
+    <div class="problem-grid">
+      <div class="problem-stats">
+        <div class="pstat">
+          <div class="pstat-num">62%</div>
+          <div class="pstat-text">
+            <strong>Callers don't leave voicemail</strong>
+            If you don't answer, they hang up and call the next guy on Google.
+          </div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-num">78%</div>
+          <div class="pstat-text">
+            <strong>Leads go to the first responder</strong>
+            Speed wins the job. Most teams respond hours later — if at all.
+          </div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-num">$480</div>
+          <div class="pstat-text">
+            <strong>Average job value lost per missed call</strong>
+            That's not a missed call. That's a missed paycheck.
+          </div>
+        </div>
+      </div>
+      <div class="problem-copy">
+        <h2 class="t-h2" style="color:#fff;margin-bottom:24px;">You can't answer every call.<br>But you can't afford not to.</h2>
+        <p>When you're on a roof or under a sink, your phone is the last thing on your mind. But every ring you miss is a homeowner moving on to someone else.</p>
+        <p>Paid ads, yard signs, referrals — you're spending money to get leads. Then letting them walk out the door because nobody picked up.</p>
+        <p><strong>SalesAi answers the call in under 60 seconds.</strong> It sounds like a real person, asks the right questions, and books the job straight into your calendar. No hiring. No training. No missed revenue.</p>
+        <a href="#cta" class="btn btn-green" style="margin-top:12px;">Stop Losing Jobs →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS ─────────────────────────────────────── -->
+<section id="how">
+  <div class="wrap">
+    <div class="how-header">
+      <span class="t-label">How It Works</span>
+      <h2 class="t-h2" style="margin-top:16px;">Simple. Fast. Automatic.</h2>
+      <p>No new apps. No changing how you work. SalesAi plugs into your existing setup and handles every inbound call from the moment you turn it on.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num s1">01</div>
+        <h3>Lead calls in</h3>
+        <p>A homeowner finds you on Google, sees your yard sign, or gets a referral. They call. Whether you're on a job or it's 10pm — SalesAi picks up instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-num s2">02</div>
+        <h3>Ai qualifies the job</h3>
+        <p>SalesAi asks the right questions — what's the job, how urgent, what's their address. It sounds like a real person. It handles objections. It builds trust.</p>
+      </div>
+      <div class="step">
+        <div class="step-num s3">03</div>
+        <h3>Job is booked</h3>
+        <p>SalesAi schedules the appointment, sends a confirmation, and logs everything. You finish your current job. Your next one is already on the calendar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES ────────────────────────────────────────── -->
+<section id="use-cases">
+  <div class="wrap">
+    <div class="uc-header">
+      <span class="t-label">Built For Your Trade</span>
+      <h2 class="t-h2" style="margin-top:16px;">Works for every home service business</h2>
+      <p>Whatever the trade, the problem is the same: too many calls, not enough hands. SalesAi handles it all.</p>
+    </div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <span class="uc-icon">🔧</span>
+        <span class="uc-trade">Plumbing</span>
+        <h3>Emergency calls get answered 24/7</h3>
+        <p>Burst pipe at midnight? SalesAi takes the call, gets the details, and books the emergency visit — before your competitor even sees the missed call.</p>
+        <div class="uc-result">↑ 41% more emergency jobs booked after hours</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-icon">⚡</span>
+        <span class="uc-trade">Electrical</span>
+        <h3>Qualify jobs before you roll a truck</h3>
+        <p>SalesAi asks the right questions upfront so you show up to jobs that are worth your time — not to quote-shoppers who won't convert.</p>
+        <div class="uc-result">↑ 3x more qualified leads per week</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-icon">🏠</span>
+        <span class="uc-trade">Roofing</span>
+        <h3>Book estimates while you're on the roof</h3>
+        <p>Storm season hits and your phone blows up. SalesAi handles the volume, books estimates, and keeps your pipeline full without hiring a dispatcher.</p>
+        <div class="uc-result">↑ 2x estimate volume, same headcount</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-icon">❄️</span>
+        <span class="uc-trade">HVAC</span>
+        <h3>Capture every seasonal surge</h3>
+        <p>Summer heat waves and winter cold snaps are your busiest — and hardest to staff. SalesAi absorbs the call volume and books tune-ups and repairs around the clock.</p>
+        <div class="uc-result">↑ 58% call-to-booking rate during peak season</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-icon">🏊</span>
+        <span class="uc-trade">Pool Service</span>
+        <h3>Recurring customers, zero admin</h3>
+        <p>SalesAi handles new service inquiries, schedules recurring visits, and follows up with lapsed customers — so you spend more time in the field and less on the phone.</p>
+        <div class="uc-result">↑ 30% more recurring service contracts</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-icon">🌿</span>
+        <span class="uc-trade">Landscaping</span>
+        <h3>Estimate requests handled while you mow</h3>
+        <p>New quote request while your crew is out? SalesAi gathers the details, sets expectations, and gets the appointment on your calendar before you even know they called.</p>
+        <div class="uc-result">↑ 35% faster quote-to-close</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS ──────────────────────────────────────────── -->
+<section id="results">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:16px;"><span class="t-label">Real Results</span></div>
+    <h2 class="t-h2" style="text-align:center;color:#fff;margin-bottom:12px;">Numbers don't lie.</h2>
+    <p class="results-sub">Home service businesses using SalesAi see results in the first 30 days.</p>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">3<span>x</span></div>
+        <div class="result-label">
+          <strong>More jobs booked</strong>
+          Same marketing spend. More calls converted.
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">&lt;60<span>s</span></div>
+        <div class="result-label">
+          <strong>Response time</strong>
+          Every call. Every time. Day or night.
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">0</div>
+        <div class="result-label">
+          <strong>Missed calls</strong>
+          SalesAi answers when you can't.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS ─────────────────────────────────────── -->
+<section id="social-proof">
+  <div class="wrap">
+    <div class="sp-header">
+      <span class="t-label">What Owners Are Saying</span>
+      <h2 class="t-h2" style="margin-top:16px;">Real businesses. Real results.</h2>
+    </div>
+    <div class="sp-grid">
+      <div class="tcard">
+        <p class="tcard-quote">We were losing 4–5 calls a day while our guys were on jobs. SalesAi paid for itself in the first week.</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar" style="background: var(--green);">M</div>
+          <div>
+            <div class="tcard-name">Mike R.</div>
+            <div class="tcard-biz">Owner, Riverside Plumbing Co.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <p class="tcard-quote">Storm season used to be chaos. Now every call gets handled and my calendar fills up automatically. It's unreal.</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar" style="background: #1F2937;">J</div>
+          <div>
+            <div class="tcard-name">Jason T.</div>
+            <div class="tcard-biz">Owner, Summit Roofing</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <p class="tcard-quote">I don't have a receptionist. SalesAi is better than one — it works nights, weekends, holidays. Never calls in sick.</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar" style="background: #1a7a3a;">D</div>
+          <div>
+            <div class="tcard-name">Diana K.</div>
+            <div class="tcard-biz">Owner, GreenCut Landscaping</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA ──────────────────────────────────────────────── -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2 class="t-h2">Stop leaving money<br>on the table.</h2>
+      <p>Get a free demo. We'll show you exactly how SalesAi works for your trade in under 15 minutes.</p>
+      <div class="cta-form">
+        <form onsubmit="ctaSubmit(event);" id="hs-cta-form">
+          <div id="cta-step-1">
+            <div class="cta-field">
+              <input class="cta-input" id="cta-name" type="text" placeholder="Your name" autocomplete="given-name"/>
+            </div>
+            <div class="cta-field">
+              <input class="cta-input" id="cta-phone" type="tel" placeholder="Phone number" autocomplete="tel"/>
+            </div>
+            <button type="submit" class="cta-submit">Get My Free Demo →</button>
+            <p class="cta-fine">No credit card. No commitment. Just a 15-min call.</p>
+          </div>
+          <div id="cta-success" style="display:none;padding:24px 0;">
+            <p style="font-size:20px;font-weight:700;color:var(--green);">You're in. ✓</p>
+            <p style="color:rgba(255,255,255,.6);margin-top:8px;">Expect a call from our team in the next few minutes.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER ───────────────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <p>© 2026 SalesAi · <a href="#">Privacy</a> · <a href="#">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+  function ctaSubmit(e) {
+    e.preventDefault();
+    const name  = document.getElementById('cta-name').value.trim();
+    const phone = document.getElementById('cta-phone').value.trim();
+    if (!name || !phone) return;
+    document.getElementById('cta-step-1').style.display = 'none';
+    document.getElementById('cta-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
